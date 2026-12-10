@@ -193,7 +193,6 @@ function NewLeadPageInner() {
   }
 
   function blurValidate(field: string, value: string) {
-    const currentYear = new Date().getFullYear();
     let msg = "";
     if (field === "phone" && value && !value.match(/^[6-9]\d{9}$/))
       msg = "Must be 10 digits starting with 6, 7, 8 or 9";
@@ -203,11 +202,6 @@ function NewLeadPageInner() {
       msg = "Must be 10 digits starting with 6, 7, 8 or 9";
     if (field === "email" && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))
       msg = "Enter a valid email address";
-    if (field === "passingYear" && value) {
-      const yr = Number(value);
-      if (yr < 1960 || yr > currentYear + 1)
-        msg = `Year must be between 1960 and ${currentYear + 1}`;
-    }
     if (field === "percentage" && value) {
       const pct = Number(value);
       if (pct < 0 || pct > 100) msg = "Must be between 0 and 100";
@@ -219,7 +213,6 @@ function NewLeadPageInner() {
 
   function validate() {
     const errs: Record<string, string> = {};
-    const currentYear = new Date().getFullYear();
 
     if (!form.phone.match(/^[6-9]\d{9}$/))
       errs["phone"] = "Enter valid 10-digit Indian mobile number (starts with 6–9)";
@@ -237,11 +230,6 @@ function NewLeadPageInner() {
       errs["whatsappNumber"] = "Enter valid 10-digit Indian number";
     if (form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
       errs["email"] = "Enter a valid email address";
-    if (form.passingYear) {
-      const yr = Number(form.passingYear);
-      if (yr < 1960 || yr > currentYear + 1)
-        errs["passingYear"] = `Year must be between 1960 and ${currentYear + 1}`;
-    }
     if (form.percentage) {
       const pct = Number(form.percentage);
       if (pct < 0 || pct > 100)
@@ -745,11 +733,7 @@ function NewLeadPageInner() {
                       placeholder="e.g. 2023"
                       value={form.passingYear}
                       onChange={(e) => set("passingYear", e.target.value)}
-                      onBlur={(e) => blurValidate("passingYear", e.target.value)}
-                      min="1960"
-                      max={new Date().getFullYear() + 1}
                       error={errors["passingYear"]}
-                      helperText={!errors["passingYear"] ? `1960 – ${new Date().getFullYear() + 1}` : undefined}
                     />
                     <Input
                       label="Percentage/Marks %"

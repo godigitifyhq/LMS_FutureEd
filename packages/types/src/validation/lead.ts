@@ -51,8 +51,6 @@ export const CreateLeadSchema = z.object({
   passingYear: z
     .number()
     .int()
-    .min(1990)
-    .max(new Date().getFullYear())
     .optional(),
   percentage: z.number().min(0).optional(),
   pcmPcbPercentage: z.number().min(0).optional(),

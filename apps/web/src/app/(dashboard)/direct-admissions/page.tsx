@@ -1017,13 +1017,11 @@ export default function DirectAdmissionsPage() {
                                       : "text"
                                   }
                                   min={
-                                    field === "passingYear" ? 1960
-                                    : field === "percentage" ? 0
+                                    field === "percentage" ? 0
                                     : undefined
                                   }
                                   max={
-                                    field === "passingYear" ? new Date().getFullYear() + 1
-                                    : field === "percentage" ? 100
+                                    field === "percentage" ? 100
                                     : undefined
                                   }
                                   step={field === "percentage" ? "0.01" : undefined}
